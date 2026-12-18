@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - unreleased
+
+First release of the npm package.
+
+### Added
+
+- Stdio MCP server with the eight tools of `https://cryptomarkets.cc/mcp`: `crypto_listings`, `exchange_announcements`,
+  `exchange_notices`, `asset_markets`, `perp_markets`, `exchange_stats`, `glossary_term`, `agent_directory`.
+- Tool calls forwarded to the remote server; optional key via `CRYPTOMARKETS_API_KEY`.
+- `server.json`, the MCP Registry entry `cc.cryptomarkets/exchange-listings` with the npm package and the remote URL.
+- A remote answer of HTTP 429 is honoured: no call is forwarded before its `Retry-After` time (or a growing pause).
+- Tests: tool parity with the live server, an end-to-end call through the SDK client, offline forwarding tests.

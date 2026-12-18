@@ -1,0 +1,54 @@
+{
+  "name": "cryptomarkets-mcp",
+  "version": "1.0.0",
+  "description": "Stdio MCP server for CryptoMarkets: crypto exchange listings, delistings, warnings and notices. Proxies the remote server at https://cryptomarkets.cc/mcp. No key needed.",
+  "mcpName": "cc.cryptomarkets/exchange-listings",
+  "license": "MIT",
+  "author": "CryptoMarkets <contact@cryptomarkets.cc>",
+  "homepage": "https://cryptomarkets.cc/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptomarkets-cc/cryptomarkets-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cryptomarkets-cc/cryptomarkets-mcp/issues",
+    "email": "contact@cryptomarkets.cc"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "crypto",
+    "exchange-listings",
+    "delisting",
+    "binance",
+    "upbit",
+    "cryptomarkets"
+  ],
+  "type": "module",
+  "bin": {
+    "cryptomarkets-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "sync-tools": "node scripts/sync-tools.mjs",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test build-test/test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.0"
+  }
+}

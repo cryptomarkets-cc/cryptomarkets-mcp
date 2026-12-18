@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cc.cryptomarkets/exchange-listings",
+  "title": "CryptoMarkets: exchange listings and delistings",
+  "description": "Crypto exchange listings, delistings, warnings and notices, history since 2017, new perps. No key.",
+  "version": "1.2.0",
+  "repository": {
+    "url": "https://github.com/cryptomarkets-cc/cryptomarkets-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://cryptomarkets.cc/developers",
+  "icons": [
+    {
+      "src": "https://cryptomarkets.cc/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://cryptomarkets.cc/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "cryptomarkets-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CRYPTOMARKETS_API_KEY",
+          "description": "Optional free API key from https://cryptomarkets.cc/developers#key for fresher listings. Leave it out to use the open data.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cryptomarkets.cc/mcp"
+    }
+  ]
+}
