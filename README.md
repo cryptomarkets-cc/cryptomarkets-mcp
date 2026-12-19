@@ -35,6 +35,15 @@ The definitions (names, titles, descriptions, input and output schemas, annotati
 
 Every listing item carries `page` (its page on cryptomarkets.cc) and `url` (the exchange's own announcement).
 
+## Agent skill
+
+For agents that load skills instead of MCP servers, the repository ships one skill that answers the same questions
+through the keyless JSON API: [`skills/crypto-exchange-listings`](skills/crypto-exchange-listings/SKILL.md).
+
+```bash
+npx skills add cryptomarkets-cc/cryptomarkets-mcp
+```
+
 ## Setup
 
 Each snippet starts the server with `npx`. The optional key goes in `env` (see [Fresher data](#fresher-data-optional-key)).
