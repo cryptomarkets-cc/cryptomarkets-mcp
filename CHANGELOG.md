@@ -3,7 +3,14 @@
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - unreleased
+## [1.0.1] - 2026-12-19
+
+### Changed
+
+- Releases are published from GitHub Actions with npm trusted publishing: no npm token is stored, and each
+  release carries npm provenance. No change to the code.
+
+## [1.0.0] - 2026-12-18
 
 First release of the npm package.
 
