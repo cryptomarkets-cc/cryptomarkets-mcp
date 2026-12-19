@@ -3,7 +3,7 @@
 [![cryptomarkets-mcp MCP server](https://glama.ai/mcp/servers/cryptomarkets-cc/cryptomarkets-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cryptomarkets-cc/cryptomarkets-mcp)
 
 A stdio [Model Context Protocol](https://modelcontextprotocol.io) server for crypto exchange listings, delistings,
-delisting warnings and other exchange notices, from [CryptoMarkets](https://cryptomarkets.cc). It serves the same eight
+delisting warnings and other exchange notices, from [CryptoMarkets](https://cryptomarkets.cc). It serves the same ten
 read-only tools as the remote server at `https://cryptomarkets.cc/mcp` and forwards every call to it, so MCP clients that
 only start local (stdio) servers can use it with one line:
 
@@ -32,6 +32,8 @@ The definitions (names, titles, descriptions, input and output schemas, annotati
 | `exchange_stats` | Notice counts and medians per exchange over the archive |
 | `glossary_term` | Terms used in exchange notices (Monitoring Tag, investment warning ...), written from the exchanges' own pages |
 | `agent_directory` | Remote MCP servers and keyless REST APIs with crypto data, with the date each last answered |
+| `coin_events` | Everything the tracked exchanges announced about one coin in one call: listings and delistings, risk tags now and their changes, other notices, perpetual market changes, the venues that list it, and a factual summary |
+| `crypto_calendar` | Upcoming dated events (listings and delistings taking effect, trading ends, dated notices), filterable by `exchange` and `kind` |
 
 Every listing item carries `page` (its page on cryptomarkets.cc) and `url` (the exchange's own announcement).
 

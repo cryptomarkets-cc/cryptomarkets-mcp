@@ -13,7 +13,7 @@ test("the snapshot and the stdio server list exactly the remote server's tools",
     if (e instanceof RemoteBusy) return t.skip("the remote server answered HTTP 429");
     throw e;
   }
-  assert.equal(remote.tools.length, 8, "the remote server lists 8 tools");
+  assert.equal(remote.tools.length, 10, "the remote server lists 10 tools");
   assert.deepEqual(SNAPSHOT.tools, remote.tools, "src/snapshot.ts is stale: run npm run sync-tools");
 
   const answers = await rawStdio([INIT, INITIALIZED, { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }]);

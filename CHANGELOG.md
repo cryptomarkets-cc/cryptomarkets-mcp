@@ -3,7 +3,13 @@
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.1] - 2026-12-19
+## [1.1.0] - 2026-12-19
+
+### Added
+
+- Two tools of the remote server: `coin_events` (what the exchanges announced about one coin, in one call) and
+  `crypto_calendar` (upcoming dated events).
+
 
 ### Changed
 
