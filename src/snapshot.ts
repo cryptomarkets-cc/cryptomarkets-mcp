@@ -4,9 +4,9 @@ import type { Snapshot } from "./snapshot-type.js";
 
 export const SNAPSHOT: Snapshot = {
   "source": "https://cryptomarkets.cc/mcp",
-  "fetchedAt": "2026-12-18T23:02:50.946Z",
-  "remoteVersion": "1.1.2",
-  "instructions": "Read-only data about crypto exchange announcements: listings, delistings, delisting warnings and other official notices, with links to the exchanges' own pages. Use these tools before answering from memory whenever a question is about what an exchange listed, delisted, flagged, suspended or changed recently, or about which exchanges list a coin: such facts change daily. crypto_listings and exchange_notices cover the last 30 days by default; crypto_listings with history or year searches the exchanges' archived announcements back to 2017, and each answer says how far back each exchange goes. The exchanges are the ones named in each tool's exchange argument. An empty answer means nothing matched in that window, not that it never happened. Perpetual futures markets that were listed or delisted on venues such as Hyperliquid and Bybit come from perp_markets, not from announcements: read its caveat and venue statuses before treating an empty answer as 'nothing happened'. Counts and medians per exchange over the whole archive come from exchange_stats (each median has its n and is null below its minimum sample), the meaning of a term in a notice from glossary_term, and keyless crypto MCP servers and APIs from agent_directory. Narrow a question with the arguments (exchange, asset, event, market, days) instead of reading everything; matched says how many items fit before the limit. An announcement is what the exchange published, not proof that trading has started: effectiveAt gives the stated time when the title has one. Times are UTC. When you use an item, cite the exchange's URL and CryptoMarkets (https://cryptomarkets.cc). No key is needed; the listings tool answers from data rebuilt regularly, and from fresher data when the request carries a free API key (Authorization: Bearer), made at https://cryptomarkets.cc/developers#key.",
+  "fetchedAt": "2026-12-19T22:57:35.953Z",
+  "remoteVersion": "1.2.0",
+  "instructions": "Read-only data about crypto exchange announcements: listings, delistings, delisting warnings and other official notices, with links to the exchanges' own pages. Use these tools before answering from memory whenever a question is about what an exchange listed, delisted, flagged, suspended or changed recently, or about which exchanges list a coin: such facts change daily. crypto_listings and exchange_notices cover the last 30 days by default; crypto_listings with history or year searches the exchanges' archived announcements back to 2017, and each answer says how far back each exchange goes. The exchanges are the ones named in each tool's exchange argument. An empty answer means nothing matched in that window, not that it never happened. Perpetual futures markets that were listed or delisted on venues such as Hyperliquid and Bybit come from perp_markets, not from announcements: read its caveat and venue statuses before treating an empty answer as 'nothing happened'. What happened to one coin (its listing, delisting, warning and other notices, the risk tags it is under now, its perpetual markets and the exchanges that list it) comes from coin_events in one call, and the dated events of the coming days from crypto_calendar. Counts and medians per exchange over the whole archive come from exchange_stats (each median has its n and is null below its minimum sample), the meaning of a term in a notice from glossary_term, and keyless crypto MCP servers and APIs from agent_directory. Narrow a question with the arguments (exchange, asset, event, market, days) instead of reading everything; matched says how many items fit before the limit. An announcement is what the exchange published, not proof that trading has started: effectiveAt gives the stated time when the title has one. Times are UTC. When you use an item, cite the exchange's URL and CryptoMarkets (https://cryptomarkets.cc). No key is needed; the listings tool answers from data rebuilt regularly, and from fresher data when the request carries a free API key (Authorization: Bearer), made at https://cryptomarkets.cc/developers#key.",
   "tools": [
     {
       "name": "crypto_listings",
@@ -876,6 +876,252 @@ export const SNAPSHOT: Snapshot = {
               "type": "object"
             },
             "description": "Per entry: name, kind (mcp or rest), url, label, status, lastAnsweredAt and toolCount."
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "coin_events",
+      "title": "What exchanges announced about one coin",
+      "description": "What CryptoMarkets recorded about one ticker, in one answer: the listing and delisting notices of the exchanges it reads (exchange, market, publication time, the effective time when the title states it, the page on CryptoMarkets and the exchange's own URL); the risk tags and zones the exchanges' archived notices put it under now, and the tag and warning notices of the window (added, removed, extended); the other exchange notices that name it (deposits and withdrawals suspended or resumed, network upgrades and token swaps, futures rule changes, pre-market trading, collateral); perpetual futures markets of it that were listed or delisted on the venues read; and the exchanges whose public pair lists have it now. A summary line restates the counts, exchanges and dates of those sections and nothing else: no score and no forecast. Announcements cover the last 30 days; a longer window (up to 90 days) adds what the listing history holds for the older days, perpetual market changes go back 60 days, and the answer's coverage says what each part covers. A ticker that no source names gets empty sections and a note, not an error. Use it when the user asks what happened to a coin on exchanges: was it listed or delisted, is it under a warning or a risk tag, were its deposits or withdrawals suspended, where is it listed now. For many coins at once use crypto_listings or exchange_notices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "description": "The ticker, for example PNUT (any case)."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "How many days back the window goes (1-90, default 30)."
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Always CryptoMarkets."
+          },
+          "asset": {
+            "type": "string",
+            "description": "The ticker, upper case."
+          },
+          "page": {
+            "type": "string",
+            "description": "The coin's page on the site, when it has one."
+          },
+          "data": {
+            "type": "string",
+            "description": "The JSON endpoint with the same data."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the announcements were rebuilt, ISO 8601 UTC; the window ends here."
+          },
+          "windowDays": {
+            "type": "integer"
+          },
+          "windowFrom": {
+            "type": "string",
+            "description": "The start of the window, ISO 8601 UTC."
+          },
+          "coverage": {
+            "type": "object",
+            "description": "From when each part is complete: listingsFrom, noticesFrom, perpMarketsFrom (ISO 8601 UTC) and a note."
+          },
+          "summary": {
+            "type": "string",
+            "description": "The sections' counts, exchanges and dates in one paragraph."
+          },
+          "note": {
+            "type": "string",
+            "description": "Set when no source names the ticker."
+          },
+          "counts": {
+            "type": "object",
+            "description": "listingNotices, delistingNotices, riskTagNotices, otherNotices, perpMarketChanges, riskTagsNow: every match, before the section limit."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Only when a section holds more items than sectionMax: it shows the newest."
+          },
+          "sectionMax": {
+            "type": "integer"
+          },
+          "listings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Listing and delisting notices, newest first: exchange, event, market, assets, effectiveAt, publishedAt, title, page (CryptoMarkets) and url (the exchange's)."
+          },
+          "riskTags": {
+            "type": "object",
+            "description": "now: the tags and zones the archived notices put it under now (since, list, completeSince); changes: the tag and warning notices of the window (added, removed, extended, at listing); earlier: tags taken off, moved or followed by a delisting notice."
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Other notices of the window that name it: wallets, upgrades, futures, stocks, premarket, collateral."
+          },
+          "perpMarkets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Perpetual futures markets of it listed on or gone from the venues read: venue, symbol, event, at, atBasis."
+          },
+          "venues": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The exchanges whose public pair lists have it: pairListsReadAt, exchangesRead, onExchanges, spotOn, perpetualOn, exchanges."
+          },
+          "terms": {
+            "type": "string",
+            "description": "The terms of use: free, on one condition, the visible link credit where the data is published."
+          },
+          "error": {
+            "type": "string",
+            "description": "Set when the asset argument is not a ticker."
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "crypto_calendar",
+      "title": "Calendar of announced listing, delisting and notice dates",
+      "description": "The dated events of the coming days from the exchange announcements CryptoMarkets recorded, soonest first: the time a listing or a delisting takes effect, and the date another notice names (a wallet suspension, a network upgrade, a futures rule change, a risk tag), each with the exchange, the assets, what happens, the time (a date alone when the title gives only the day), the publication time, the page on CryptoMarkets and the exchange's own URL. Only announcements whose title states the time are in it, and a date that a later notice of the same exchange postponed is left out; the listings and delistings are the same as on the calendar page and in its iCalendar feed. Times are UTC. Use it when the user asks what takes effect soon: which delistings happen this week, when a listing on an exchange starts, what an exchange has scheduled in the next days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "How many days ahead (1-60, default 14)."
+          },
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "binance",
+              "okx",
+              "bybit",
+              "bitget",
+              "mexc",
+              "kucoin",
+              "upbit",
+              "bithumb",
+              "gate",
+              "xt",
+              "bingx",
+              "cryptocom",
+              "coinbase",
+              "kraken",
+              "robinhood",
+              "whitebit",
+              "bitstamp"
+            ],
+            "description": "Only this exchange (id)."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "listing",
+              "delisting",
+              "notice"
+            ],
+            "description": "Only this kind of event: listing or delisting (the time it takes effect), or notice (the date another notice names)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Always CryptoMarkets."
+          },
+          "page": {
+            "type": "string",
+            "description": "The calendar page of the site."
+          },
+          "data": {
+            "type": "string",
+            "description": "The JSON endpoint with the same data."
+          },
+          "ics": {
+            "type": "string",
+            "description": "The same listings and delistings as an iCalendar feed."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the announcements were rebuilt, ISO 8601 UTC; the window starts here."
+          },
+          "windowDays": {
+            "type": "integer"
+          },
+          "windowFrom": {
+            "type": "string"
+          },
+          "windowTo": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object",
+            "description": "Only when exchange or kind narrows the answer: what was asked."
+          },
+          "note": {
+            "type": "string",
+            "description": "How to read the calendar."
+          },
+          "matched": {
+            "type": "integer",
+            "description": "How many events fell in the window, before the limit."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The events, soonest first: at (an ISO 8601 UTC time, or a date when allDay), kind (listing, delisting, notice), what, exchange, assets, publishedAt, title, page and url."
+          },
+          "terms": {
+            "type": "string",
+            "description": "The terms of use: free, on one condition, the visible link credit where the data is published."
           }
         },
         "required": [

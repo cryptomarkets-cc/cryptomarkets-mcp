@@ -11,7 +11,7 @@ test("crypto_listings through the SDK client, live", { skip: SKIP_LIVE }, async 
   await client.connect(transport);
   try {
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 8);
+    assert.equal(tools.length, 10);
     // listTools first: the SDK client then checks structuredContent against the tool's outputSchema.
     const result = await client.callTool({ name: "crypto_listings", arguments: { limit: 2 } });
     if (result.isError && /HTTP 429/.test(JSON.stringify(result.content))) return t.skip("the remote server answered HTTP 429");
