@@ -1,6 +1,7 @@
 # cryptomarkets-mcp
 
 [![cryptomarkets-mcp MCP server](https://glama.ai/mcp/servers/cryptomarkets-cc/cryptomarkets-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cryptomarkets-cc/cryptomarkets-mcp)
+[![Synthfide MCP Transparency Score](https://synthfide.com/mcp/badge/cc.cryptomarkets/exchange-listings.svg)](https://synthfide.com/mcp/s/cc.cryptomarkets/exchange-listings/?from=badge)
 
 A stdio [Model Context Protocol](https://modelcontextprotocol.io) server for crypto exchange listings, delistings,
 delisting warnings and other exchange notices, from [CryptoMarkets](https://cryptomarkets.cc). It serves the same ten
