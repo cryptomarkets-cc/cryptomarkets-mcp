@@ -25,15 +25,15 @@ The definitions (names, titles, descriptions, input and output schemas, annotati
 
 | Tool | What it answers |
 |---|---|
-| `crypto_listings` | Listing, delisting and warning notices of the last 30 days; with `history` or `year`, the archive back to 2017. Filters: `exchange`, `event`, `market`, `asset`, `upcoming`, `days`, `limit` |
+| `crypto_listings` | Listing, delisting and warning notices of the last 30 days, or of up to a year with `days`; with `history` or `year`, the archive back to 2017. Filters: `exchange`, `event`, `market`, `asset`, `upcoming`, `days`, `limit` |
 | `exchange_announcements` | The newest official announcements of the exchanges (listings, delistings, maintenance, product notices) |
-| `exchange_notices` | Wallet suspensions, network upgrades, futures-rule changes, tokenized-stock actions, risk tags, pre-market and collateral notices |
+| `exchange_notices` | Wallet suspensions, network upgrades, futures-rule changes, tokenized-stock actions, risk tags, pre-market and collateral notices, up to a year back |
 | `asset_markets` | Which of 12 exchanges' public pair lists have a coin, spot and perpetual |
 | `perp_markets` | Perpetual futures markets that appeared on or left the market lists of the venues it reads |
 | `exchange_stats` | Notice counts and medians per exchange over the archive |
 | `glossary_term` | Terms used in exchange notices (Monitoring Tag, investment warning ...), written from the exchanges' own pages |
 | `agent_directory` | Remote MCP servers and keyless REST APIs with crypto data, with the date each last answered |
-| `coin_events` | Everything the tracked exchanges announced about one coin in one call: listings and delistings, risk tags now and their changes, other notices, perpetual market changes, the venues that list it, and a factual summary |
+| `coin_events` | Everything the tracked exchanges announced about one coin in one call: listings and delistings, risk tags now and their changes, other notices, perpetual market changes, the venues that list it, and a factual summary, up to a year back |
 | `crypto_calendar` | Upcoming dated events (listings and delistings taking effect, trading ends, dated notices), filterable by `exchange` and `kind` |
 
 Every listing item carries `page` (its page on cryptomarkets.cc) and `url` (the exchange's own announcement).
