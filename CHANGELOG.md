@@ -3,6 +3,10 @@
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-23
+
+- Six more exchanges in the `exchange` argument of the tools, following the remote server: Bitvavo, Bitfinex, Bitunix, CoinSpot, WazirX and GOPAX.
+
 ## [1.2.0] - 2026-12-21
 
 ### Changed
