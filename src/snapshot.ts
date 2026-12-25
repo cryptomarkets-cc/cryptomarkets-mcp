@@ -4,14 +4,14 @@ import type { Snapshot } from "./snapshot-type.js";
 
 export const SNAPSHOT: Snapshot = {
   "source": "https://cryptomarkets.cc/mcp",
-  "fetchedAt": "2026-12-25T03:01:35.576Z",
+  "fetchedAt": "2026-12-25T11:06:54.255Z",
   "remoteVersion": "1.3.0",
   "instructions": "Read-only data about crypto exchange announcements: listings, delistings, delisting warnings and other official notices, with links to the exchanges' own pages. Use these tools before answering from memory whenever a question is about what an exchange listed, delisted, flagged, suspended or changed recently, or about which exchanges list a coin: such facts change daily. crypto_listings, exchange_notices and coin_events cover the last 30 days by default and take days up to 365 (crypto_listings: Binance, OKX and Coinbase since 2017-2018, the other exchanges from late 2026, and each answer says from when each exchange is held); crypto_listings with history or year searches the exchanges' archived announcements back to 2017 and on to today, and each answer says how far back each exchange goes. The exchanges are the ones named in each tool's exchange argument. An empty answer means nothing matched in that window, not that it never happened. Perpetual futures markets that were listed or delisted on venues such as Hyperliquid and Bybit come from perp_markets, not from announcements: read its caveat and venue statuses before treating an empty answer as 'nothing happened'. What happened to one coin (its listing, delisting, warning and other notices, the risk tags it is under now, its perpetual markets and the exchanges that list it) comes from coin_events in one call, and the dated events of the coming days from crypto_calendar. Counts and medians per exchange over the whole archive come from exchange_stats (each median has its n and is null below its minimum sample), the meaning of a term in a notice from glossary_term, and keyless crypto MCP servers and APIs from agent_directory. Narrow a question with the arguments (exchange, asset, event, market, days) instead of reading everything; matched says how many items fit before the limit. An announcement is what the exchange published, not proof that trading has started: effectiveAt gives the stated time when the title has one. Times are UTC. When you use an item, cite the exchange's URL and CryptoMarkets (https://cryptomarkets.cc). No key is needed; the listings tool answers from data rebuilt regularly, and from fresher data when the request carries a free API key (Authorization: Bearer), made at https://cryptomarkets.cc/developers#key.",
   "tools": [
     {
       "name": "crypto_listings",
       "title": "Crypto exchange listings, delistings and warnings",
-      "description": "Listing, delisting and warning notices that crypto exchanges (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Gate, XT.COM, BingX, Crypto.com, GOPAX, Bitunix, CoinSpot, WazirX, WOO X, DigiFinex, Tokocrypto, Coinbase, Kraken, Robinhood, Bitfinex, WhiteBIT, Bitstamp, Bitvavo) announced, newest first: the last 30 days by default, up to the last 365 days with days. Each item has the exchange, the event, the market (spot, futures, margin, convert, tradfi), the assets (tickers) named in the announcement, the time it takes effect when the exchange states it, the publication time (UTC), the measured delay until CryptoMarkets saw it, the announcement's title and the exchange's own URL. Use it for questions like: what did exchanges list or delist today or this week; where was a coin listed or delisted; which removals have not taken effect yet; which coins are under a delisting warning. With history (or year) it answers from the listing history instead: the exchanges' archived announcements back to 2017 and on to today (not every notice of every exchange: the answer's coverage says how far each goes), for questions like when was a coin listed on an exchange or what an exchange delisted in a given year; each item then has origin (backfill, or live for the announcements since late 2026) and publishedAtSource, and the answer says how far back each exchange goes (coverage).",
+      "description": "Listing, delisting and warning notices that crypto exchanges (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Gate, XT.COM, BingX, Crypto.com, GOPAX, Bitunix, CoinSpot, WazirX, WOO X, DigiFinex, Tokocrypto, Coinbase, Kraken, Robinhood, Bitfinex, WhiteBIT, Bitstamp, Bitvavo, Bybit EU) announced, newest first: the last 30 days by default, up to the last 365 days with days. Each item has the exchange, the event, the market (spot, futures, margin, convert, tradfi), the assets (tickers) named in the announcement, the time it takes effect when the exchange states it, the publication time (UTC), the measured delay until CryptoMarkets saw it, the announcement's title and the exchange's own URL. Use it for questions like: what did exchanges list or delist today or this week; where was a coin listed or delisted; which removals have not taken effect yet; which coins are under a delisting warning. With history (or year) it answers from the listing history instead: the exchanges' archived announcements back to 2017 and on to today (not every notice of every exchange: the answer's coverage says how far each goes), for questions like when was a coin listed on an exchange or what an exchange delisted in a given year; each item then has origin (backfill, or live for the announcements since late 2026) and publishedAtSource, and the answer says how far back each exchange goes (coverage).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -52,7 +52,8 @@ export const SNAPSHOT: Snapshot = {
               "bitfinex",
               "whitebit",
               "bitstamp",
-              "bitvavo"
+              "bitvavo",
+              "bybit-eu"
             ],
             "description": "Only this exchange (id)."
           },
@@ -200,7 +201,8 @@ export const SNAPSHOT: Snapshot = {
               "bitfinex",
               "whitebit",
               "bitstamp",
-              "bitvavo"
+              "bitvavo",
+              "bybit-eu"
             ],
             "description": "Only this exchange (id)."
           },
@@ -337,7 +339,8 @@ export const SNAPSHOT: Snapshot = {
               "bitfinex",
               "whitebit",
               "bitstamp",
-              "bitvavo"
+              "bitvavo",
+              "bybit-eu"
             ],
             "description": "Only this exchange (id)."
           },
@@ -675,7 +678,8 @@ export const SNAPSHOT: Snapshot = {
               "bitfinex",
               "whitebit",
               "bitstamp",
-              "bitvavo"
+              "bitvavo",
+              "bybit-eu"
             ],
             "description": "Only this exchange (id). An exchange with no row in the archive answers with no items."
           }
@@ -1094,7 +1098,8 @@ export const SNAPSHOT: Snapshot = {
               "bitfinex",
               "whitebit",
               "bitstamp",
-              "bitvavo"
+              "bitvavo",
+              "bybit-eu"
             ],
             "description": "Only this exchange (id)."
           },
