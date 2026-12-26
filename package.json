@@ -1,6 +1,6 @@
 {
   "name": "cryptomarkets-mcp",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Stdio MCP server for CryptoMarkets: crypto exchange listings, delistings, warnings and notices. Proxies the remote server at https://cryptomarkets.cc/mcp. No key needed.",
   "mcpName": "cc.cryptomarkets/exchange-listings",
   "license": "MIT",

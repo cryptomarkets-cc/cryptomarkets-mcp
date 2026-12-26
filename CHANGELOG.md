@@ -3,6 +3,11 @@
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.4] - 2026-12-26
+
+- Bitrue and Coins.ph in the `exchange` argument of the tools, following the remote server.
+- An exchange the server added since the last release no longer fails the daily check: calls are passed on, so it works at once.
+
 ## [1.2.3] - 2026-12-25
 
 - Bybit EU in the `exchange` argument of the tools, following the remote server.
